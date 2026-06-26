@@ -1,17 +1,20 @@
 import { ms } from "../../ms.js";
 export default function getColors() {
-  let baseFillColor =
-    typeof this.style.colorMode === "object"
+  let baseFillColor = {
+    ...(typeof this.style.colorMode === "object"
       ? this.style.colorMode
-      : ms.getColorMode(this.style.colorMode);
-  const baseFrameColor =
-    typeof this.style.frameColor === "object"
+      : ms.getColorMode(this.style.colorMode)),
+  };
+  const baseFrameColor = {
+    ...(typeof this.style.frameColor === "object"
       ? this.style.frameColor
-      : ms.getColorMode("FrameColor");
-  const baseIconColor =
-    typeof this.style.iconColor === "object"
+      : ms.getColorMode("FrameColor")),
+  };
+  const baseIconColor = {
+    ...(typeof this.style.iconColor === "object"
       ? this.style.iconColor
-      : ms.getColorMode("IconColor");
+      : ms.getColorMode("IconColor")),
+  };
   const baseIconFillColor = baseFillColor;
   let baseColorBlack = ms.getColorMode("Black");
   let baseColorWhite = ms.getColorMode("White");
