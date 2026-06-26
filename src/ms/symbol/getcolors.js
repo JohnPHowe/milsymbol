@@ -22,23 +22,28 @@ export default function getColors() {
   if (this.style.civilianColor && this.metadata.civilian) {
     baseFillColor.Friend = baseFillColor.Neutral = baseFillColor.Unknown =
       baseFillColor.Civilian;
+    // Derive frame/icon from the resolved fill color so all layers stay in sync
+    // when frameColor/iconColor are provided as independent objects.
     baseFrameColor.Friend = baseFrameColor.Neutral = baseFrameColor.Unknown =
-      baseFrameColor.Civilian;
+      baseFillColor.Civilian;
     baseIconColor.Friend = baseIconColor.Neutral = baseIconColor.Unknown =
-      baseIconColor.Civilian;
+      baseFillColor.Civilian;
   }
   //Joker and Faker
   if (this.metadata.joker || this.metadata.faker) {
     baseFillColor.Friend = baseFillColor.Hostile;
-    baseFrameColor.Friend = baseFrameColor.Hostile;
-    baseIconColor.Friend = baseIconColor.Hostile;
+    // Derive from baseFillColor so stroke matches fill when frameColor is a
+    // separately-provided object with different per-affiliation values.
+    baseFrameColor.Friend = baseFillColor.Hostile;
+    baseIconColor.Friend = baseFillColor.Hostile;
   }
 
-  //Joker and Faker
+  //Suspect
   if (this.metadata.suspect) {
     baseFillColor.Friend = baseFillColor.Hostile = baseFillColor.Suspect;
-    baseFrameColor.Friend = baseFrameColor.Hostile = baseFrameColor.Suspect;
-    baseIconColor.Friend = baseIconColor.Hostile = baseIconColor.Suspect;
+    // Derive from baseFillColor for the same reason as the joker/faker branch.
+    baseFrameColor.Friend = baseFrameColor.Hostile = baseFillColor.Suspect;
+    baseIconColor.Friend = baseIconColor.Hostile = baseFillColor.Suspect;
   }
 
   //If the user has specified a mono color to use for all symbols.
