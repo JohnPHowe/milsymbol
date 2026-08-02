@@ -65,7 +65,7 @@ export default function getColors() {
   if (this.metadata.frame /* || (!this.metadata.frame && !this.style.icon)*/) {
     colors.frameColor =
       typeof this.style.frameColor === "object"
-        ? this.style.frameColor
+        ? baseFrameColor
         : baseColorBlack;
   } else {
     colors.frameColor = baseColorNone;
@@ -78,9 +78,7 @@ export default function getColors() {
         ? baseColorNone
         : baseFillColor;
     colors.iconColor =
-      typeof this.style.iconColor === "object"
-        ? this.style.iconColor
-        : baseColorBlack;
+      typeof this.style.iconColor === "object" ? baseIconColor : baseColorBlack;
     //Dirty override, we want colors in the icon if we just turn off the frame. This is a special fix for filled icn in 2525.
     colors.iconFillColor = !this.metadata.frame
       ? baseFillColor
